@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome | My To-Do App</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #89f7fe, #66a6ff, #fbc2eb, #a6c0fe);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    .welcome-box {
+      text-align: center;
+      background: white;
+      padding: 50px 40px;
+      border-radius: 25px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      animation: fadeIn 1s ease-in-out;
+      z-index: 2;
+      position: relative;
+    }
+
+    .welcome-box h1 {
+      font-size: 2.2em;
+      color: #ff4b5c;
+      margin-bottom: 10px;
+    }
+
+    .welcome-box p {
+      color: #333;
+      font-size: 1.1em;
+      margin-bottom: 30px;
+    }
+
+    .welcome-box button {
+      background: linear-gradient(90deg, #ff4b5c, #ff8a5c);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.4s;
+    }
+
+    .welcome-box button:hover {
+      transform: scale(1.1);
+      background: linear-gradient(90deg, #ff1e3a, #ff6f3c);
+    }
+
+    /* Loading Screen */
+    .loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.5s ease;
+      z-index: 5;
+    }
+
+    .loading-screen.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 6px solid #eee;
+      border-top: 6px solid #ff4b5c;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    .loading-text {
+      margin-top: 20px;
+      color: #ff4b5c;
+      font-weight: bold;
+      font-size: 1.1em;
+      letter-spacing: 1px;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="welcome-box" id="welcome">
+    <h1>✨ Welcome to My To-Do App ✨</h1>
+    <p>Stay organized and productive every day!</p>
+    <button onclick="startApp()">Start Now</button>
+  </div>
+
+  <div class="loading-screen" id="loadingScreen">
+    <div class="spinner"></div>
+    <div class="loading-text">Loading your To-Do List...</div>
+  </div>
+
+  <script>
+    function startApp() {
+      const welcome = document.getElementById('welcome');
+      const loading = document.getElementById('loadingScreen');
+
+      welcome.style.opacity = "0";
+      setTimeout(() => {
+        loading.classList.add("active");
+      }, 400);
+
+      // Simulate loading for 2 seconds
+      setTimeout(() => {
+        window.location.href = "todo.html";
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
